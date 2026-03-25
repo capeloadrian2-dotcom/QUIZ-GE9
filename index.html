@@ -1,0 +1,71 @@
+<div class="u-container">
+  <style>
+    .u-container { font-family: 'Segoe UI', Arial; max-width: 800px; margin: auto; background: #fdfdfd; border: 1px solid #ddd; border-radius: 10px; overflow: hidden; }
+    .u-header { background: #d35400; color: white; padding: 25px; text-align: center; }
+    .u-instr { background: #fbeee6; padding: 15px; border-bottom: 1px solid #eee; font-size: 0.9em; border-left: 5px solid #d35400; margin: 10px; }
+    .u-content { padding: 20px; }
+    .u-pregunta { margin-bottom: 20px; padding: 15px; border-bottom: 1px solid #eee; }
+    .u-opciones { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .u-btn { padding: 10px; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; background: white; text-align: left; }
+    .u-btn.selected { border-color: #d35400; background: #fdf2e9; }
+    .u-btn.correct { background: #d4edda !important; border-color: #28a745 !important; }
+    .u-btn.wrong { background: #f8d7da !important; border-color: #dc3545 !important; }
+    .u-verificar { background: #d35400; color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; font-weight: bold; }
+    .u-feedback { display: none; margin-top: 10px; padding: 10px; border-radius: 5px; font-weight: bold; }
+  </style>
+
+  <div class="u-header">
+    <h2>Unidad 9: Red Vial Estatal</h2>
+    <p>Geografía del Ecuador - Licencia Tipo E</p>
+  </div>
+
+  <div class="u-instr">
+    <strong>Instrucciones:</strong> Finalizamos con vialidad y señalización. Responde y verifica.
+  </div>
+
+  <div class="u-content">
+    <div class="u-pregunta" id="u9q1">
+      <p><strong>1. ¿Qué ministerio es el encargado de planificar y mantener la Red Vial Estatal?</strong></p>
+      <div class="u-opciones">
+        <button class="u-btn" onclick="selU9(this,'u9q1','A')">A) MTOP (Ministerio de Transporte y Obras Públicas)</button>
+        <button class="u-btn" onclick="selU9(this,'u9q1','B')">B) ANT (Agencia Nacional de Tránsito)</button>
+      </div>
+      <div class="u-feedback" id="fbu9q1"></div>
+      <button class="u-verificar" onclick="verU9('u9q1','A','El MTOP gestiona la infraestructura de carreteras principales.')">Verificar</button>
+    </div>
+
+    <div class="u-pregunta" id="u9q2">
+      <p><strong>2. ¿Qué vía conecta la Sierra central con la Amazonía (Quito - Baeza)?</strong></p>
+      <div class="u-opciones">
+        <button class="u-btn" onclick="selU9(this,'u9q2','B')">A) E15 Troncal del Pacífico</button>
+        <button class="u-btn" onclick="selU9(this,'u9q2','B')">B) E20 Troncal Transversal (Vía Interoceánica)</button>
+      </div>
+      <div class="u-feedback" id="fbu9q2"></div>
+      <button class="u-verificar" onclick="verU9('u9q2','B','Une el puerto de Esmeraldas con la región amazónica.')">Verificar</button>
+    </div>
+
+    <div class="u-pregunta" id="u9q3">
+      <p><strong>3. ¿Para qué sirven las vías perimetrales o de circunvalación?</strong></p>
+      <div class="u-opciones">
+        <button class="u-btn" onclick="selU9(this,'u9q3','A')">A) Para desviar el tráfico pesado fuera del centro urbano</button>
+        <button class="u-btn" onclick="selU9(this,'u9q3','B')">B) Para uso exclusivo de bicicletas</button>
+      </div>
+      <div class="u-feedback" id="fbu9q3"></div>
+      <button class="u-verificar" onclick="verU9('u9q3','A','Evitan la congestión y daños en las calles internas de las ciudades.')">Verificar</button>
+    </div>
+  </div>
+
+  <script>
+    var resU9 = {}; var doneU9 = {};
+    function selU9(el, q, l){ if(doneU9[q]) return; resU9[q]=l; el.parentNode.querySelectorAll('.u-btn').forEach(b=>b.classList.remove('selected')); el.classList.add('selected'); }
+    function verU9(q, c, f){
+      if(doneU9[q] || !resU9[q]) return; doneU9[q]=true;
+      var p = document.getElementById(q); var fb = document.getElementById('fb'+q);
+      p.querySelectorAll('.u-btn').forEach(b=>{
+        if(b.innerText.startsWith(c)) b.classList.add('correct');
+        else if(b.innerText.startsWith(resU9[q])) b.classList.add('wrong');
+      });
+      fb.style.display = 'block'; fb.innerHTML = (resU9[q]==c ? '✅ Correcto. ' : '❌ Incorrecto. ') + f;
+    }
+  </script>
+</div>
